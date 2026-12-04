@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEDICARE PHARMACY — Zamonaviy Onlayn Dorixona</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              emerald: '#059669',
+              mint: '#10B981',
+              sky: '#0EA5E9',
+              ice: '#E0F2FE',
+              dark: '#0F172A',
+            },
+          },
+          boxShadow: {
+            '3d': '0 20px 40px -15px rgba(5, 150, 105, 0.14), 0 10px 20px -10px rgba(14, 165, 233, 0.10)',
+            '3d-hover': '0 30px 60px -12px rgba(5, 150, 105, 0.22), 0 18px 36px -18px rgba(14, 165, 233, 0.18)',
+            'glass': '0 8px 32px 0 rgba(15, 23, 42, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 45%, #e0f2fe 100%);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism utilities */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    /* 3D Floating Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(4deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(14px) rotate(-5deg); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    .animate-float-reverse {
+      animation: floatReverse 7s ease-in-out infinite;
+    }
+    .animate-pulse-ring {
+      animation: pulseRing 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* 3D Product Card Tilt Perspective */
+    .perspective-container {
+      perspective: 1100px;
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s ease;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 28px 52px -12px rgba(5, 150, 105, 0.2), 0 14px 28px -10px rgba(14, 165, 233, 0.16);
+    }
+    .tilt-inner {
+      transform: translateZ(22px);
+    }
+
+    /* Button Ripple / Press */
+    .btn-3d {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-3d:active {
+      transform: scale(0.96);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #10b981, #0ea5e9);
+      border-radius: 9999px;
+    }
+
+    /* Loader Transition */
+    #app-loader {
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #app-loader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- INITIAL MEDICAL LOADING SCREEN -->
+  <div id="app-loader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-white via-emerald-50 to-sky-100">
+    <div class="relative flex items-center justify-center w-24 h-24 mb-6">
+      <div class="absolute inset-0 rounded-3xl bg-emerald-400/30 animate-pulse-ring"></div>
+      <div class="relative flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-tr from-emerald-600 to-sky-500 shadow-3d text-white">
+        <!-- 3D Medical Cross SVG -->
+        <svg class="w-11 h-11 drop-shadow-md" viewBox="0 0 48 48" fill="none">
+          <rect x="19" y="6" width="10" height="36" rx="5" fill="white" />
+          <rect x="6" y="19" width="36" height="10" rx="5" fill="white" fill-opacity="0.92" />
+          <circle cx="24" cy="24" r="4" fill="#10B981" />
+        </svg>
+      </div>
+    </div>
+    <h2 class="text-xl font-extrabold tracking-tight text-slate-800">MEDICARE <span class="text-emerald-600">PHARMACY</span></h2>
+    <p class="text-sm text-slate-500 mt-1.5 font-medium">Sertifikatlangan dorixona tizimi yuklanmoqda...</p>
+    <div class="w-48 h-1.5 bg-slate-200/80 rounded-full overflow-hidden mt-4">
+      <div id="loader-bar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-500 rounded-full transition-all duration-300" style="width: 35%"></div>
+    </div>
+  </div>
+
+  <!-- TOAST / NOTIFICATION CONTAINER (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- STICKY GLASSMORPHISM NAVBAR -->
+  <header class="sticky top-0 z-50 glass-nav shadow-glass transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        
+        <!-- Left: 3D MEDICARE PHARMACY Logo -->
+        <a href="#hero" class="flex items-center gap-3 group shrink-0">
+          <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-sky-500 flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none">
+              <rect x="13" y="4" width="6" height="24" rx="3" fill="currentColor" />
+              <rect x="4" y="13" width="24" height="6" rx="3" fill="currentColor" fill-opacity="0.9" />
+            </svg>
+            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-sky-400 border-2 border-white"></span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
+              MEDICARE
+            </span>
+            <span class="text-[11px] font-bold tracking-[0.18em] text-emerald-600 uppercase mt-0.5">
+              PHARMACY
+            </span>
+          </div>
+        </a>
+
+        <!-- Center: Navigation Links (Desktop) -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2 bg-white/60 px-3 py-1.5 rounded-2xl border border-slate-200/60">
+          <a href="#hero" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-emerald-600 hover:bg-emerald-50/80 transition">Bosh sahifa</a>
+          <button onclick="quickFilterCategory('Dorilar')" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-emerald-600 hover:bg-emerald-50/80 transition">Dorilar</button>
+          <button onclick="quickFilterCategory('Vitaminlar')" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-emerald-600 hover:bg-emerald-50/80 transition">Vitaminlar</button>
+          <button onclick="quickFilterCategory('Tibbiy jihozlar')" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-emerald-600 hover:bg-emerald-50/80 transition">Tibbiy mahsulotlar</button>
+          <a href="#about" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-emerald-600 hover:bg-emerald-50/80 transition">Biz haqimizda</a>
+        </nav>
+
+        <!-- Right: Search Toggle, Cart, Profile/Admin, Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Quick Search Toggle Button -->
+          <button onclick="focusCatalogSearch()" title="Qidiruv" class="btn-3d p-2.5 sm:px-3.5 sm:py-2.5 rounded-2xl bg-white/90 hover:bg-emerald-50 border border-slate-200/80 text-slate-700 hover:text-emerald-600 flex items-center gap-2 shadow-sm">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+            <span class="hidden md:inline text-xs font-semibold text-slate-500">Qidirish...</span>
+          </button>
+
+          <!-- Cart Button with Live Badge -->
+          <button onclick="toggleCartDrawer(true)" class="btn-3d relative p-2.5 sm:px-4 sm:py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white flex items-center gap-2 shadow-md shadow-emerald-600/20">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline text-sm font-bold">Savatcha</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-extrabold rounded-full bg-white text-emerald-700 shadow-sm">0</span>
+          </button>
+
+          <!-- Profile & Admin Dashboard Button -->
+          <button onclick="openProfileModal('orders')" title="Profil va Buyurtmalar" class="btn-3d p-2.5 sm:px-3.5 sm:py-2.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200/80 text-sky-700 flex items-center gap-2 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span class="hidden xl:inline text-sm font-semibold">Profil</span>
+          </button>
+
+          <!-- Mobile Hamburger Menu -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-2xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50" aria-label="Menyu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200/60 flex flex-col gap-1.5">
+        <a href="#hero" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50">Bosh sahifa</a>
+        <button onclick="quickFilterCategory('Dorilar'); toggleMobileMenu()" class="text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50">Dorilar</button>
+        <button onclick="quickFilterCategory('Vitaminlar'); toggleMobileMenu()" class="text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50">Vitaminlar</button>
+        <button onclick="quickFilterCategory('Tibbiy jihozlar'); toggleMobileMenu()" class="text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50">Tibbiy mahsulotlar</button>
+        <a href="#about" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50">Biz haqimizda</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50">Aloqa</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION WITH 3D FLOATING MEDICAL ARTWORK -->
+  <section id="hero" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <!-- Ambient 3D Gradient Blobs -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-300/25 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-20 -right-24 w-[28rem] h-[28rem] rounded-full bg-sky-300/30 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Hero Text Content -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 border border-emerald-200/80 shadow-sm mb-6">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+            <span class="text-xs sm:text-sm font-bold text-emerald-800 tracking-wide">
+              24/7 Tezkor Dorixona • Litsenziyalangan Dori Vositalari
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+            Sog‘lig‘ingiz — <br class="hidden sm:inline" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500">
+              bizning ustuvor vazifamiz!
+            </span>
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            <strong>MEDICARE PHARMACY</strong> — O‘zbekiston bo‘ylab rasmiy sertifikatlangan dori vositalari, vitaminlar, bolalar parvarishi va zamonaviy tibbiy jihozlarni uyingizgacha tezkor yetkazib beruvchi ishonchli onlayn dorixona platformasi.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#catalog" class="btn-3d w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-bold text-base shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2.5">
+              <span>Mahsulotlarni ko‘rish</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <button onclick="openPrescriptionDirectModal()" class="btn-3d w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/95 hover:bg-sky-50 text-slate-800 border border-sky-200 font-bold text-base shadow-md flex items-center justify-center gap-2.5">
+              <svg class="w-5 h-5 text-sky-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Retsept yuklash</span>
+            </button>
+          </div>
+
+          <!-- Trust Metrics Bar -->
+          <div class="mt-10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 pt-6 border-t border-slate-200/70">
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-emerald-600">100%</p>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">Sertifikatlangan</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-sky-600">30-60 daq</p>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">Tezkor yetkazish</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-slate-800">24/7</p>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">Farmatsevt yordami</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Medical Visual Illustration Card -->
+        <div class="lg:col-span-5 relative flex items-center justify-center">
+          <div class="relative w-full max-w-md aspect-square flex items-center justify-center">
+            
+            <!-- Rotating Soft 3D Halo -->
+            <div class="absolute inset-4 rounded-[2.5rem] bg-gradient-to-tr from-emerald-400/25 via-sky-300/25 to-white border border-white/80 shadow-3d backdrop-blur-xl transform rotate-3"></div>
+            
+            <!-- Main 3D Medical Glass Showcase -->
+            <div class="relative w-[88%] h-[88%] rounded-[2.25rem] glass-card shadow-3d p-6 flex flex-col justify-between overflow-hidden">
+              
+              <!-- Top Badge -->
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
+                  Sovuq zanjir nazorati ✓
+                </span>
+                <span class="text-xs font-semibold text-sky-600 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-100">
+                  +2°C .. +8°C
+                </span>
+              </div>
+
+              <!-- Center 3D SVG Medical Capsule & Shield Artwork -->
+              <div class="my-auto flex items-center justify-center relative">
+                <svg class="w-56 h-56 drop-shadow-2xl animate-float-slow" viewBox="0 0 240 240" fill="none">
+                  <defs>
+                    <linearGradient id="shieldGrad" x1="40" y1="20" x2="200" y2="220" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#10B981" />
+                      <stop offset="55%" stop-color="#059669" />
+                      <stop offset="100%" stop-color="#0EA5E9" />
+                    </linearGradient>
+                    <linearGradient id="capsuleTop" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#38BDF8" />
+                      <stop offset="100%" stop-color="#0284C7" />
+                    </linearGradient>
+                    <linearGradient id="capsuleBottom" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="100%" stop-color="#E2E8F0" />
+                    </linearGradient>
+                  </defs>
+                  <!-- 3D Medical Shield -->
+                  <path d="M120 22L192 52V114C192 163.5 161.3 208.2 120 222C78.7 208.2 48 163.5 48 114V52L120 22Z" fill="url(#shieldGrad)" />
+                  <path d="M120 34L180 59V113C180 156 153.8 194.7 120 207.2C86.2 194.7 60 156 60 113V59L120 34Z" fill="white" fill-opacity="0.14" />
+                  <!-- 3D Medical Cross -->
+                  <rect x="108" y="74" width="24" height="84" rx="12" fill="white" />
+                  <rect x="78" y="104" width="84" height="24" rx="12" fill="white" />
+                  <!-- Floating 3D Capsule -->
+                  <g transform="translate(148, 138) rotate(-35)">
+                    <rect x="0" y="0" width="64" height="30" rx="15" fill="url(#capsuleBottom)" stroke="#CBD5E1" stroke-width="1.5" />
+                    <path d="M0 15C0 6.71573 6.71573 0 15 0H32V30H15C6.71573 30 0 23.2843 0 15Z" fill="url(#capsuleTop)" />
+                    <ellipse cx="18" cy="8" rx="8" ry="2.5" fill="white" fill-opacity="0.55" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Bottom Interactive Mini Card -->
+              <div class="bg-gradient-to-r from-emerald-50 to-sky-50 border border-white rounded-2xl p-3.5 flex items-center justify-between shadow-sm">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow">
+                    Rx
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">Retsept tekshiruvi</p>
+                    <p class="text-[11px] text-slate-500">Shifokor retsepti asosida xavfsiz xarid</p>
+                  </div>
+                </div>
+                <span class="text-emerald-600 font-extrabold text-xs">FAOL</span>
+              </div>
+            </div>
+
+            <!-- Floating 3D Pill Badge Top-Left -->
+            <div class="hidden sm:flex items-center gap-2.5 px-4 py-3 rounded-2xl glass-card shadow-3d absolute -left-6 top-12 animate-float-reverse">
+              <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-slate-800">12 500+ Mijoz</p>
+                <p class="text-[11px] text-emerald-600 font-semibold">4.9 ★ Reyting</p>
+              </div>
+            </div>
+
+            <!-- Floating 3D Delivery Badge Bottom-Right -->
+            <div class="hidden sm:flex items-center gap-2.5 px-4 py-3 rounded-2xl glass-card shadow-3d absolute -right-5 bottom-14 animate-float-slow">
+              <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-slate-800">Ekspress Kuryer</p>
+                <p class="text-[11px] text-sky-600 font-semibold">Toshkent va viloyatlar</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT CATALOG SECTION -->
+  <section id="catalog" class="py-12 sm:py-16 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200/70">
+            Onlayn Katalog
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">
+            Dori vositalari va tibbiy mahsulotlar
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1.5">
+            Kerakli mahsulotni nomi yoki faol moddasi bo‘yicha izlang, narx bo‘yicha saralang.
+          </p>
+        </div>
+
+        <!-- Prescription Legend -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Retseptsiz beriladi
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span> Retsept talab etiladi (Rx)
+          </span>
+        </div>
+      </div>
+
+      <!-- Search, Sort & Bestsellers Filter Bar -->
+      <div class="glass-card rounded-3xl p-4 sm:p-5 shadow-glass mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center">
+          
+          <!-- Live Search Input -->
+          <div class="md:col-span-6 relative">
+            <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Mahsulot nomi yoki ta’sir etuvchi modda (masalan: Nurofen, Vitamin D3)..."
+              class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-white border border-slate-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none text-sm font-medium text-slate-800 transition"
+            />
+            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-2 py-1 rounded-lg bg-slate-100">
+              ✕
+            </button>
+          </div>
+
+          <!-- Sort Selector -->
+          <div class="md:col-span-3">
+            <select
+              id="sort-select"
+              onchange="renderProducts()"
+              class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 outline-none text-sm font-semibold text-slate-700 cursor-pointer"
+            >
+              <option value="popular">Saralash: Eng ko‘p sotilganlar</option>
+              <option value="price-asc">Narx: Arzonroqdan qimmatga</option>
+              <option value="price-desc">Narx: Qimmatroqdan arzonga</option>
+              <option value="name-asc">Nomi bo‘yicha (A–Z)</option>
+            </select>
+          </div>
+
+          <!-- Bestsellers Quick Toggle -->
+          <div class="md:col-span-3 flex items-center justify-end gap-2">
+            <button
+              id="bestseller-toggle"
+              onclick="toggleBestsellersOnly()"
+              class="btn-3d w-full py-3.5 px-4 rounded-2xl border border-sky-200 bg-sky-50/80 hover:bg-sky-100 text-sky-800 font-bold text-sm flex items-center justify-center gap-2 transition"
+            >
+              <span>🔥 Eng ko‘p sotilganlar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pt-4 pb-1 mt-3 border-t border-slate-200/60 no-scrollbar">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Results Count & Active Filter Status -->
+      <div class="flex items-center justify-between mb-5 px-1">
+        <p id="results-count" class="text-sm font-semibold text-slate-600">
+          Barcha mahsulotlar ko‘rsatilmoqda
+        </p>
+        <button onclick="resetAllFilters()" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 underline underline-offset-2">
+          Filtrlarni tozalash
+        </button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Product Cards injected via JS with 3D Tilt -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden glass-card rounded-3xl p-12 text-center my-8">
+        <div class="w-16 h-16 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mx-auto mb-4 text-2xl">
+          🔍
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-800">Mahsulot topilmadi</h3>
+        <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+          Qidiruv so‘zini o‘zgartirib ko‘ring yoki boshqa kategoriyani tanlang.
+        </p>
+        <button onclick="resetAllFilters()" class="btn-3d mt-5 px-6 py-3 rounded-2xl bg-emerald-600 text-white font-bold text-sm">
+          Barcha mahsulotlarni ko‘rsatish
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT US & DELIVERY TERMS SECTION -->
+  <section id="about" class="py-14 sm:py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        
+        <!-- Biz Haqimizda -->
+        <div class="glass-card rounded-3xl p-7 sm:p-9 shadow-3d flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-full">
+              Biz haqimizda
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-4">
+              MEDICARE PHARMACY — Zamonaviy Farmatsevtika Standarti
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mt-4">
+              Biz bemorlar va oilalar salomatligini himoya qilish maqsadida tashkil etilgan litsenziyalangan zamonaviy dorixonalar tarmog‘imiz. Har bir dori vositasi O‘zbekiston Respublikasi Sog‘liqni saqlash vazirligi reyestridan o‘tgan bo‘lib, harorat va namlik nazorati ostidagi maxsus omborlarda saqlanadi.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+              <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                <p class="font-extrabold text-emerald-800 text-sm">✓ Rasmiy Sertifikat</p>
+                <p class="text-xs text-slate-600 mt-1">Barcha dorilar asl ishlab chiqaruvchi sertifikatiga ega.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100">
+                <p class="font-extrabold text-sky-800 text-sm">✓ Qonuniy Rx Nazorati</p>
+                <p class="text-xs text-slate-600 mt-1">Retseptli dorilar faqat shifokor retsepti tekshirilgach beriladi.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-7 pt-5 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-4">
+            <div class="text-xs text-slate-500">
+              Litsenziya №: <strong class="text-slate-800">UZ-PHARM-2026-0849</strong>
+            </div>
+            <button onclick="openArchitectureModal()" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
+              <span>Tizim & Backend Arxitekturasi</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Yetkazib Berish Shartlari -->
+        <div id="delivery" class="glass-card rounded-3xl p-7 sm:p-9 shadow-3d flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 bg-sky-50 px-3 py-1.5 rounded-full">
+              Yetkazib berish shartlari
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-4">
+              Tezkor va Xavfsiz Kuryer Xizmati
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mt-4">
+              Buyurtmangiz maxsus termo-konteynerlarda, sifatini yo‘qotmagan holda eshigingizgacha yetkaziladi.
+            </p>
+            <ul class="space-y-3.5 mt-6">
+              <li class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div class="text-sm">
+                  <strong class="text-slate-800">Toshkent shahri bo‘ylab:</strong>
+                  <span class="text-slate-600"> 30–60 daqiqa ichida tezkor yetkazish (150 000 so‘mdan yuqori buyurtmalar uchun <strong>BEPUL</strong>, aks holda 15 000 so‘m).</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-xl bg-sky-100 text-sky-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div class="text-sm">
+                  <strong class="text-slate-800">Viloyat markazlariga:</strong>
+                  <span class="text-slate-600"> 24 soat ichida hamkor tibbiy kuryerlar orqali yetkazib beriladi.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div class="text-sm">
+                  <strong class="text-slate-800">To‘lov usullari:</strong>
+                  <span class="text-slate-600"> Naqd pul, Uzcard, Humo, Payme va Click orqali buyurtma qabul qilinganda to‘lash mumkin.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-7 p-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-sky-500 text-white flex items-center justify-between">
+            <div>
+              <p class="text-xs opacity-90">24/7 Qisqa aloqa markazi</p>
+              <p class="text-lg font-extrabold">+998 (71) 200-00-03</p>
+            </div>
+            <a href="#catalog" class="px-4 py-2 rounded-xl bg-white text-emerald-700 font-bold text-xs shadow hover:bg-emerald-50 transition">
+              Buyurtma berish
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER REVIEWS SECTION -->
+  <section class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-full">
+          Mijozlar fikrlari
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">
+          Bizga ishongan bemorlar fikri
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-3xl p-6 shadow-glass">
+          <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            “Kechasi bolamning isitmasi ko‘tarilganda 35 daqiqada Nurofen va termometr yetkazib berishdi. Qadoqlanishi juda toza va kuryer xushmuomala.”
+          </p>
+          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-200/60">
+            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm">MR</div>
+            <div>
+              <p class="text-sm font-bold text-slate-800">Madina Rahimova</p>
+              <p class="text-xs text-slate-500">Toshkent sh., Yunusobod</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 shadow-glass">
+          <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            “Retseptli dorini buyurtma qilganimda farmatsevt qo‘ng‘iroq qilib, retsept rasmiga qarab dozani to‘g‘ri tanlashga yordam berdi. Haqiqiy professional yondashuv!”
+          </p>
+          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-200/60">
+            <div class="w-10 h-10 rounded-full bg-sky-100 text-sky-700 font-bold flex items-center justify-center text-sm">AK</div>
+            <div>
+              <p class="text-sm font-bold text-slate-800">Azizbek Karimov</p>
+              <p class="text-xs text-slate-500">Andijon viloyati</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 shadow-glass">
+          <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            “Ota-onam uchun Omron tonometri va Vitamin D3 oldim. Narxlari hamyonbop, eng muhimi barcha mahsulotlarning yaroqlilik muddati va sertifikati bor.”
+          </p>
+          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-200/60">
+            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm">SN</div>
+            <div>
+              <p class="text-sm font-bold text-slate-800">Sardor Normatov</p>
+              <p class="text-xs text-slate-500">Samarqand sh.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ & CONTACT SECTION -->
+  <section id="contact" class="py-12 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- FAQ Accordion -->
+        <div class="lg:col-span-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 bg-sky-50 px-3 py-1.5 rounded-full">
+            Ko‘p beriladigan savollar
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 mb-6">
+            Savollaringizga javoblar
+          </h2>
+
+          <div class="space-y-3" id="faq-container">
+            <div class="glass-card rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(0)" class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base text-slate-800 flex items-center justify-between">
+                <span>Retsept talab qiladigan dorilarni qanday sotib olaman?</span>
+                <span id="faq-icon-0" class="text-emerald-600 font-extrabold text-lg">+</span>
+              </button>
+              <div id="faq-body-0" class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                O‘zbekiston Respublikasi qonunchiligiga muvofiq, “Retsept talab etiladi (Rx)” belgisi bor dorilar faqat shifokor retsepti asosida beriladi. Buyurtma berish jarayonida retsept rasmini yuklaysiz yoki retsept raqamini kiritasiz — farmatsevt tekshirgach buyurtma tasdiqlanadi.
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base text-slate-800 flex items-center justify-between">
+                <span>Dorilarning sifati va saqlanish sharoiti kafolatlanganmi?</span>
+                <span id="faq-icon-1" class="text-emerald-600 font-extrabold text-lg">+</span>
+              </button>
+              <div id="faq-body-1" class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                Ha, barcha mahsulotlar rasmiy distribyutorlardan olinadi. Harorat rejimi talab qiladigan preparatlar maxsus sovutgichli termo-qutilarda yetkazib beriladi.
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base text-slate-800 flex items-center justify-between">
+                <span>Buyurtma holatini qanday kuzatishim mumkin?</span>
+                <span id="faq-icon-2" class="text-emerald-600 font-extrabold text-lg">+</span>
+              </button>
+              <div id="faq-body-2" class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                Yuqori menyudagi “Profil” tugmasi orqali barcha buyurtmalaringiz tarixi, buyurtma raqami va joriy holatini real vaqt rejimida ko‘rishingiz mumkin.
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base text-slate-800 flex items-center justify-between">
+                <span>Farmatsevt bilan bepul maslahatlashish mumkinmi?</span>
+                <span id="faq-icon-3" class="text-emerald-600 font-extrabold text-lg">+</span>
+              </button>
+              <div id="faq-body-3" class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                Albatta! O‘ng tarafdagi aloqa formasi orqali savolingizni yuboring yoki +998 (71) 200-00-03 raqamiga 24/7 qo‘ng‘iroq qiling.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form & Info -->
+        <div class="lg:col-span-6">
+          <div class="glass-card rounded-3xl p-7 sm:p-8 shadow-3d">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-full">
+              Aloqa va Maslahat
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">
+              Biz bilan bog‘laning
+            </h2>
+            <p class="text-sm text-slate-600 mt-1.5">
+              Manzil: Toshkent sh., Amir Temur shoh ko‘chasi, 108-uy • Ish vaqti: 24/7
+            </p>
+
+            <form onsubmit="handleContactSubmit(event)" class="space-y-4 mt-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Ismingiz *</label>
+                  <input id="contact-name" type="text" required placeholder="Ism va familiya" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 focus:border-emerald-500 outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Telefon raqamingiz *</label>
+                  <input id="contact-phone" type="tel" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 focus:border-emerald-500 outline-none text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Savol yoki murojaatingiz *</label>
+                <textarea id="contact-message" rows="3" required placeholder="Qaysi dori yoki vitamin bo‘yicha maslahat kerak?" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 focus:border-emerald-500 outline-none text-sm"></textarea>
+              </div>
+              <button type="submit" class="btn-3d w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-sky-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20">
+                Xabarni yuborish
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 pt-14 pb-8 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 flex items-center justify-center text-white font-extrabold">
+              +
+            </div>
+            <span class="text-lg font-extrabold text-white tracking-tight">MEDICARE PHARMACY</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed mt-4">
+            O‘zbekistondagi ishonchli va zamonaviy onlayn dorixona ekotizimi. Barcha dori vositalari davlat reyestridan o‘tgan.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Kategoriyalar</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><button onclick="quickFilterCategory('Dorilar')" class="hover:text-emerald-400">Dorilar</button></li>
+            <li><button onclick="quickFilterCategory('Vitaminlar')" class="hover:text-emerald-400">Vitaminlar</button></li>
+            <li><button onclick="quickFilterCategory('Bolalar uchun mahsulotlar')" class="hover:text-emerald-400">Bolalar uchun mahsulotlar</button></li>
+            <li><button onclick="quickFilterCategory('Tibbiy jihozlar')" class="hover:text-emerald-400">Tibbiy jihozlar</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Ma’lumotlar</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#about" class="hover:text-emerald-400">Biz haqimizda</a></li>
+            <li><a href="#delivery" class="hover:text-emerald-400">Yetkazib berish shartlari</a></li>
+            <li><button onclick="openProfileModal('orders')" class="hover:text-emerald-400">Buyurtmalarim tarixi</button></li>
+            <li><button onclick="openProfileModal('admin')" class="hover:text-sky-400">Farmatsevt / Admin Panel</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Texnik Arxitektura</h4>
+          <p class="text-xs text-slate-400 leading-relaxed mb-3">
+            Ushbu ilova lokal saqlash (LocalStorage) va ixtiyoriy Telegram Bot API bilan ishlaydi. Production uchun PostgreSQL + Node.js sxemasi tayyor.
+          </p>
+          <button onclick="openArchitectureModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 text-xs font-bold transition">
+            Backend & DB Arxitekturasini ko‘rish
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 MEDICARE PHARMACY. Barcha huquqlar himoyalangan.</p>
+        <p class="text-amber-400/90 font-medium">
+          Diqqat: Dori vositalarini qo‘llashdan oldin shifokor bilan maslahatlashing!
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE-OVER SHOPPING CART DRAWER (SAVATCHA)                -->
+  <!-- ========================================================= -->
+  <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-[60] hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white/95 backdrop-blur-xl shadow-2xl z-[70] transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-slate-200/80 flex items-center justify-between bg-gradient-to-r from-emerald-50/70 to-sky-50/70">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">🛒</span>
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Savatcha</h3>
+          <p id="cart-subtitle" class="text-xs text-slate-500">0 ta mahsulot tanlangan</p>
+        </div>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-900">
+        ✕
+      </button>
+    </div>
+
+    <!-- Prescription Warning Banner inside Cart if Rx item exists -->
+    <div id="cart-rx-banner" class="hidden mx-5 mt-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
+      <span class="text-base">⚠️</span>
+      <div>
+        <p class="font-bold">Savatchada retseptli (Rx) dori mavjud!</p>
+        <p class="mt-0.5 text-amber-800">Buyurtmani rasmiylashtirishda shifokor retsepti rasmini yoki raqamini kiritish talab etiladi.</p>
+      </div>
+    </div>
+
+    <!-- Cart Items Container -->
+    <div id="cart-items-list" class="flex-1 overflow-y-auto px-6 py-4 space-y-3.5">
+      <!-- Items populated via JS -->
+    </div>
+
+    <!-- Cart Footer Summary -->
+    <div id="cart-footer" class="p-6 border-t border-slate-200/80 bg-slate-50/80 space-y-3">
+      <div class="flex justify-between text-sm text-slate-600">
+        <span>Mahsulotlar summasi:</span>
+        <span id="cart-subtotal" class="font-bold text-slate-800">0 so‘m</span>
+      </div>
+      <div class="flex justify-between text-sm text-slate-600">
+        <span>Yetkazib berish (Toshkent):</span>
+        <span id="cart-delivery" class="font-bold text-emerald-600">15 000 so‘m</span>
+      </div>
+      <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+        <span>Jami to‘lov:</span>
+        <span id="cart-total" class="text-emerald-600 text-lg">0 so‘m</span>
+      </div>
+      <button id="checkout-btn" onclick="openCheckoutModal()" class="btn-3d w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 disabled:opacity-50 disabled:cursor-not-allowed">
+        Buyurtmani rasmiylashtirish →
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================= -->
+  <!-- PRODUCT DETAILS MODAL (BATAFSIL MA'LUMOT)                 -->
+  <!-- ========================================================= -->
+  <div id="product-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 p-6 sm:p-8 relative">
+      <button onclick="closeModal('product-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">
+        ✕
+      </button>
+      <div id="product-modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CHECKOUT MODAL (BUYURTMANI RASMIYLASHTIRISH)              -->
+  <!-- ========================================================= -->
+  <div id="checkout-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+      <button onclick="closeModal('checkout-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl font-bold">
+          📋
+        </div>
+        <div>
+          <h3 class="text-xl font-extrabold text-slate-900">Buyurtmani rasmiylashtirish</h3>
+          <p class="text-xs text-slate-500">Ma’lumotlaringizni kiriting va buyurtmani tasdiqlang</p>
+        </div>
+      </div>
+
+      <form id="checkout-form" onsubmit="submitOrder(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Ism va familiya *</label>
+          <input id="order-name" type="text" required placeholder="Masalan: Jasur Toshmatov" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 outline-none text-sm font-medium" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Telefon raqami *</label>
+          <input id="order-phone" type="tel" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 outline-none text-sm font-medium" />
+          <p class="text-[11px] text-slate-400 mt-1">Format: +998 XX XXX XX XX</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Yetkazib berish manzili *</label>
+          <textarea id="order-address" rows="2" required placeholder="Shahar, tuman, ko‘cha, uy va xonadon raqami..." class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 outline-none text-sm font-medium"></textarea>
+        </div>
+
+        <!-- Conditional Prescription Verification Section -->
+        <div id="checkout-rx-section" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-3">
+          <div class="flex items-center gap-2 text-amber-900 font-bold text-xs">
+            <span>🩺</span>
+            <span>Retsept tekshiruvi (Qonuniy talab)</span>
+          </div>
+          <p class="text-xs text-amber-800 leading-relaxed">
+            Savatchangizda retsept bilan beriladigan dorilar bor. Iltimos, shifokor retsepti raqamini kiriting yoki retsept rasmini biriktiring:
+          </p>
+          <input id="order-rx-code" type="text" placeholder="Elektron retsept raqami (masalan: RX-2026-8841)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-300 text-xs font-semibold outline-none" />
+          <div>
+            <label class="block text-[11px] font-bold text-amber-900 mb-1">Yoki retsept rasmini yuklang (JPG, PNG, PDF):</label>
+            <input id="order-rx-file" type="file" accept="image/*,.pdf" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-200/80 file:text-amber-900 hover:file:bg-amber-300" />
+          </div>
+        </div>
+
+        <!-- Order Summary Box -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <p class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Buyurtma tarkibi</p>
+          <div id="checkout-summary-items" class="space-y-1.5 text-xs text-slate-600 max-h-32 overflow-y-auto"></div>
+          <div class="pt-2 border-t border-slate-200 flex items-center justify-between font-extrabold text-sm text-slate-900">
+            <span>Umumiy summa (yetkazish bilan):</span>
+            <span id="checkout-total-sum" class="text-emerald-600 text-base">0 so‘m</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-3d w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-sky-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25">
+          Buyurtmani tasdiqlash ✓
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PROFILE, ORDER HISTORY & ADMIN DASHBOARD MODAL            -->
+  <!-- ========================================================= -->
+  <div id="profile-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+      <button onclick="closeModal('profile-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">
+        ✕
+      </button>
+
+      <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4 mb-6">
+        <button id="tab-orders-btn" onclick="switchProfileTab('orders')" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white">
+          📦 Buyurtmalarim tarixi
+        </button>
+        <button id="tab-admin-btn" onclick="switchProfileTab('admin')" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+          ⚙️ Farmatsevt / Admin Panel
+        </button>
+      </div>
+
+      <!-- Tab 1: User Order History -->
+      <div id="profile-tab-orders">
+        <div id="order-history-list" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Tab 2: Admin / Pharmacist Dashboard -->
+      <div id="profile-tab-admin" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-xs text-sky-900">
+          <p class="font-bold">Real-vaqt Dorixona Boshqaruvi (LocalStorage + Ixtiyoriy Telegram Webhook)</p>
+          <p class="mt-1">Bu bo‘limda yangi dori qo‘shishingiz, buyurtmalar holatini o‘zgartirishingiz va real Telegram Bot API tokenini ulashingiz mumkin.</p>
+        </div>
+
+        <!-- Optional Telegram Bot Webhook Configuration -->
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3">
+          <h4 class="text-sm font-extrabold text-slate-800">📲 Telegram Bot Xabarnoma Integratsiyasi (Ixtiyoriy)</h4>
+          <p class="text-xs text-slate-500">Agar haqiqiy Telegram botingiz tokeni va Chat ID ni kiritsangiz, har bir yangi buyurtma to‘g‘ridan-to‘g‘ri Telegram guruhingizga yuboriladi.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="tg-bot-token" type="text" placeholder="Bot Token (masalan: 7123456:AAH...)" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs" />
+            <input id="tg-chat-id" type="text" placeholder="Chat ID (masalan: -100123456789)" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs" />
+          </div>
+          <button onclick="saveTelegramConfig()" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold hover:bg-sky-700">
+            Telegram sozlamalarini saqlash
+          </button>
+        </div>
+
+        <!-- Add New Medicine Form -->
+        <form onsubmit="handleAdminAddProduct(event)" class="p-5 rounded-2xl border border-slate-200 space-y-3">
+          <h4 class="text-sm font-extrabold text-slate-800">➕ Katalogga yangi mahsulot qo‘shish</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="admin-prod-name" type="text" required placeholder="Dori nomi" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+            <select id="admin-prod-cat" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+              <option value="Dorilar">Dorilar</option>
+              <option value="Vitaminlar">Vitaminlar</option>
+              <option value="Bolalar uchun mahsulotlar">Bolalar uchun mahsulotlar</option>
+              <option value="Tibbiy jihozlar">Tibbiy jihozlar</option>
+              <option value="Gigiyena vositalari">Gigiyena vositalari</option>
+              <option value="Birinchi yordam vositalari">Birinchi yordam vositalari</option>
+            </select>
+            <input id="admin-prod-price" type="number" required min="1000" placeholder="Narxi (so‘mda)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="admin-prod-ingredient" type="text" required placeholder="Faol modda (masalan: Ibuprofen 400mg)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+            <select id="admin-prod-rx" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+              <option value="false">Retseptsiz beriladi</option>
+              <option value="true">Retsept talab etiladi (Rx)</option>
+            </select>
+          </div>
+          <input id="admin-prod-desc" type="text" required placeholder="Qisqacha tibbiy tavsifi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">
+            Katalogga saqlash
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DIRECT PRESCRIPTION UPLOAD MODAL ("Retsept yuklash" CTA)   -->
+  <!-- ========================================================= -->
+  <div id="rx-direct-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl p-6 sm:p-7 relative">
+      <button onclick="closeModal('rx-direct-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button>
+      <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-4">🩺</div>
+      <h3 class="text-xl font-extrabold text-slate-900">Shifokor retseptini yuborish</h3>
+      <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+        Retsept rasmini yuboring — navbatchi farmatsevt 10 daqiqa ichida barcha kerakli dorilarni savatchangizga yig‘ib, narxini ma’lum qiladi.
+      </p>
+      <form onsubmit="submitDirectPrescription(event)" class="space-y-3.5 mt-5">
+        <input id="direct-rx-name" type="text" required placeholder="Ism va familiyangiz" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm" />
+        <input id="direct-rx-phone" type="tel" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm" />
+        <input id="direct-rx-file" type="file" required accept="image/*,.pdf" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:font-bold file:bg-emerald-100 file:text-emerald-800" />
+        <button type="submit" class="btn-3d w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm">
+          Farmatsevtga yuborish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SYSTEM & BACKEND ARCHITECTURE MODAL (HONESTY & FULLSTACK) -->
+  <!-- ========================================================= -->
+  <div id="arch-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-slate-900 text-slate-100 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-700 p-6 sm:p-8 relative">
+      <button onclick="closeModal('arch-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-3 py-1 rounded-full">
+        Full-Stack Arxitektura Hujjati
+      </span>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-3">
+        MEDICARE PHARMACY — Production Backend & Database Sxemasi
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+        <strong>Shaffoflik eslatmasi:</strong> Ushbu brauzer ilovasi hozir to‘liq ishlaydigan frontend, real vaqt qidiruv/filtr, savatcha, buyurtmalar tarixi (LocalStorage) va ixtiyoriy Telegram Bot API integratsiyasiga ega. Tashqi server ulanmaganligi sababli, quyida serverga joylashtirish (deploy) uchun tayyor <strong>PostgreSQL + Node.js/Express REST API</strong> arxitekturasi keltirilgan.
+      </p>
+
+      <div class="mt-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-sky-400">schema.sql & server.js (PostgreSQL + Express)</span>
+          <button onclick="copyBackendCode()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+            Kodni nusxalash
+          </button>
+        </div>
+        <pre id="backend-code-block" class="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs text-emerald-300 overflow-x-auto leading-relaxed"><code>-- 1. POSTGRESQL DATABASE SCHEMA (MEDICARE PHARMACY)
+CREATE TABLE users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  full_name VARCHAR(150) NOT NULL,
+  phone VARCHAR(20) UNIQUE NOT NULL,
+  role VARCHAR(20) DEFAULT 'CUSTOMER', -- CUSTOMER, PHARMACIST, ADMIN
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE products (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(200) NOT NULL,
+  category VARCHAR(100) NOT NULL,
+  active_ingredient VARCHAR(200),
+  price_uzs INTEGER NOT NULL,
+  stock_qty INTEGER DEFAULT 100,
+  requires_prescription BOOLEAN DEFAULT FALSE,
+  manufacturer VARCHAR(150),
+  dosage_info TEXT,
+  contraindications TEXT,
+  is_bestseller BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE orders (
+  id VARCHAR(30) PRIMARY KEY,
+  user_phone VARCHAR(20) NOT NULL,
+  customer_name VARCHAR(150) NOT NULL,
+  delivery_address TEXT NOT NULL,
+  total_uzs INTEGER NOT NULL,
+  rx_verification_status VARCHAR(30) DEFAULT 'NOT_REQUIRED', -- PENDING_REVIEW, APPROVED, REJECTED
+  rx_document_url TEXT,
+  status VARCHAR(30) DEFAULT 'NEW', -- NEW, CONFIRMED, DELIVERING, COMPLETED
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- 2. EXPRESS.JS REST API ENDPOINTS
+// GET    /api/v1/products?category=...&search=...&sort=...
+// POST   /api/v1/orders          -> Yangi buyurtma va Rx fayl tekshiruvi
+// PATCH  /api/v1/orders/:id/rx   -> Farmatsevt tomonidan retseptni tasdiqlash
+// GET    /api/v1/orders/history  -> Mijoz buyurtmalari tarixi</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. REALISTIC UZBEK PHARMACY DATASET (16 VERIFIED ITEMS)
+    // ---------------------------------------------------------
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        name: "Nurofen Ekspress Forte 400 mg",
+        category: "Dorilar",
+        activeIngredient: "Ibuprofen 400 mg",
+        price: 42000,
+        bestseller: true,
+        requiresRx: false,
+        manufacturer: "Reckitt Benckiser (Buyuk Britaniya)",
+        form: "20 ta yumshoq kapsula",
+        shortDesc: "Bosh, tish, mushak og‘rig‘i va yuqori tana haroratini tez tushiruvchi vosita.",
+        dosage: "Kattalar va 12 yoshdan oshgan bolalarga 1 kapsuladan kuniga 2-3 mahal ovqatdan keyin suv bilan ichiladi.",
+        contraindications: "Oshqozon-ichak yarasi, homiladorlikning III trimestri, ibuprofen komponentlariga yuqori sezuvchanlik."
+      },
+      {
+        id: 2,
+        name: "Detrimaks Vitamin D3 2000 XB",
+        category: "Vitaminlar",
+        activeIngredient: "Xolekalsiferol (Vitamin D3)",
+        price: 89000,
+        bestseller: true,
+        requiresRx: false,
+        manufacturer: "Unipharm Inc. (AQSh)",
+        form: "60 ta tabletka",
+        shortDesc: "Immunitetni mustahkamlash, suyak va tishlar salomatligi uchun kunlik D3 vitamini.",
+        dosage: "Kattalarga kuniga 1 tabletkadan ovqat paytida ichish tavsiya etiladi.",
+        contraindications: "Giperkalsiyemiya, D gipervitaminozi, buyrak tosh kasalligi."
+      },
+      {
+        id: 3,
+        name: "Amoksiklav 875 mg + 125 mg",
+        category: "Dorilar",
+        activeIngredient: "Amoksitsillin + Klavulan kislotasi",
+        price: 118000,
+        bestseller: true,
+        requiresRx: true,
+        manufacturer: "Sandoz (Sloveniya)",
+        form: "14 ta qobiqli tabletka",
+        shortDesc: "Nafas yo‘llari va LOR a’zolari bakterial infeksiyalariga qarshi keng spektrli antibiotik.",
+        dosage: "Faqat shifokor retsepti va ko‘rsatmasi bo‘yicha har 12 soatda 1 tabletkadan qabul qilinadi.",
+        contraindications: "Penitsillin guruhi antibiotiklariga allergiya, jigar faoliyati og‘ir buzilishi."
+      },
+      {
+        id: 4,
+        name: "Omron M2 Basic Elektron Tonometr",
+        category: "Tibbiy jihozlar",
+        activeIngredient: "Intellisense texnologiyasi",
+        price: 540000,
+        bestseller: true,
+        requiresRx: false,
+        manufacturer: "Omron Healthcare (Yaponiya)",
+        form: "Avtomatik yelka tonometri + manjeta (22-32 sm)",
+        shortDesc: "Arterial qon bosimi va pulsni yuqori aniqlikda o‘lchovchi yapon elektron tonometri.",
+        dosage: "Tinch holatda o‘tirib, manjetani chap qo‘l tirsagidan 2 sm yuqoriga taqing va START tugmasini bosing.",
+        contraindications: "Maxsus tibbiy qarshi ko‘rsatmalar yo‘q. 5 yil rasmiy kafolat."
+      },
+      {
+        id: 5,
+        name: "Doppelherz Aktiv Omega-3 800 mg",
+        category: "Vitaminlar",
+        activeIngredient: "EPA va DHA yog‘ kislotalari + Vitamin E",
+        price: 135000,
+        bestseller: true,
+        requiresRx: false,
+        manufacturer: "Queisser Pharma (Germaniya)",
+        form: "30 ta kapsula",
+        shortDesc: "Yurak-qon tomir tizimi, miya faoliyati va ko‘rish qobiliyatini qo‘llab-quvvatlovchi nemis kompleksi.",
+        dosage: "Kuniga 1 kapsuladan ovqat bilan birga yetarli miqdorda suv bilan ichiladi.",
+        contraindications: "Baliq mahsulotlariga individual allergik reaksiya."
+      },
+      {
+        id: 6,
+        name: "Bepanten Bolalar Kremi 5% 100 g",
+        category: "Bolalar uchun mahsulotlar",
+        activeIngredient: "Dekspantenol 50 mg/g",
+        price: 124000,
+        bestseller: true,
+        requiresRx: false,
+        manufacturer: "Bayer (Germaniya)",
+        form: "100 g tuba",
+        shortDesc: "Chaqaloqlar terisini taglik osti qizarishidan himoya qiluvchi va tiklovchi mayin krem.",
+        dosage: "Har bir taglik almashtirilganda toza va quruq teriga yupqa qatlam qilib surtiladi.",
+        contraindications: "Dekspantenolga yuqori sezuvchanlik."
+      },
+      {
+        id: 7,
+        name: "Paratsetamol 500 mg (20 tabletka)",
+        category: "Dorilar",
+        activeIngredient: "Paratsetamol 500 mg",
+        price: 14000,
+        bestseller: true,
+        requiresRx: false,
+        manufacturer: "Dentafill Plus (O‘zbekiston)",
+        form: "20 ta tabletka",
+        shortDesc: "Isitma tushiruvchi va og‘riq qoldiruvchi samarali bazaviy dori vositasi.",
+        dosage: "Kattalarga 1 tabletkadan kuniga 3-4 martagacha (sutkalik maksimal doza 4 g dan oshmasligi kerak).",
+        contraindications: "Jigar va buyrak yetishmovchiligi, alkogolizm."
+      },
+      {
+        id: 8,
+        name: "Avtomobil va Uy Birinchi Yordam To‘plami",
+        category: "Birinchi yordam vositalari",
+        activeIngredient: "24 turdagi steril bog‘lov va antiseptiklar",
+        price: 165000,
+        bestseller: false,
+        requiresRx: false,
+        manufacturer: "MedCare Standart (O‘zbekiston)",
+        form: "Mustahkam qizil tibbiy quti",
+        shortDesc: "Steril bintlar, leykoplastr, jgut, vodorod peroksid, yod, tibbiy qo‘lqop va qaychi to‘plami.",
+        dosage: "Favqulodda vaziyatlarda birinchi tibbiy yordam ko‘rsatish uchun mo‘ljallangan.",
+        contraindications: "Ishlatishdan oldin har bir komponentning yaroqlilik muddatini tekshiring."
+      },
+      {
+        id: 9,
+        name: "Septolete Total Antiseptik Sprey",
+        category: "Dorilar",
+        activeIngredient: "Benzidamin + Setilpiridiniy xlorid",
+        price: 78000,
+        bestseller: false,
+        requiresRx: false,
+        manufacturer: "KRKA (Sloveniya)",
+        form: "30 ml flakon sprey",
+        shortDesc: "Tomoq og‘rig‘i, yallig‘lanish va bakteriyalarga qarshi uch tomonlama ta’sir etuvchi sprey.",
+        dosage: "Kattalar va 12 yoshdan oshgan bolalarga 1-2 purkashdan har 2 soatda (kuniga 3-5 marta).",
+        contraindications: "6 yoshgacha bo‘lgan bolalar, komponentlarga yuqori sezuvchanlik."
+      },
+      {
+        id: 10,
+        name: "Kontur Plus Qon Shakari O‘lchagich (Glyukometr)",
+        category: "Tibbiy jihozlar",
+        activeIngredient: "Multipuls texnologiyasi",
+        price: 295000,
+        bestseller: false,
+        requiresRx: false,
+        manufacturer: "Ascensia Diabetes Care (Shveytsariya)",
+        form: "Glyukometr + 10 ta test chizig‘i + lanset",
+        shortDesc: "Qondagi glyukoza miqdorini 5 soniyada aniq ko‘rsatuvchi zamonaviy glyukometr.",
+        dosage: "Test chizig‘ini qurilmaga joylashtiring va barmoq uchidan olingan kichik tomchi qonni tekkizing.",
+        contraindications: "Faqat Contour Plus test chiziqlari bilan ishlatiladi."
+      },
+      {
+        id: 11,
+        name: "Magne B6 Forte №30",
+        category: "Vitaminlar",
+        activeIngredient: "Magniy sitrat + Piridoksin (B6)",
+        price: 112000,
+        bestseller: true,
+        requiresRx: false,
+        manufacturer: "Sanofi (Fransiya)",
+        form: "30 ta tabletka",
+        shortDesc: "Asabiylashish, charchoq, uyqu buzilishi va mushak tortishishlarini bartaraf etuvchi kompleks.",
+        dosage: "Kattalarga kuniga 3-4 tabletkadan 2-3 mahal ovqat paytida ichiladi.",
+        contraindications: "Og‘ir buyrak yetishmovchiligi, 6 yoshgacha bo‘lgan bolalar."
+      },
+      {
+        id: 12,
+        name: "Bolalar Elektron Infraqizil Termometri",
+        category: "Bolalar uchun mahsulotlar",
+        activeIngredient: "Kontaktsiz IQ sensor",
+        price: 245000,
+        bestseller: false,
+        requiresRx: false,
+        manufacturer: "B.Well Swiss (Shveytsariya)",
+        form: "Kontaktsiz termometr + batareykalar",
+        shortDesc: "Uxlab yotgan bolani uyg‘otmasdan 1 soniyada tana haroratini o‘lchovchi termometr.",
+        dosage: "Peshonadan 1-3 sm masofada ushlab o‘lchash tugmasini bosing.",
+        contraindications: "Xona haroratida 15 daqiqa turganidan so‘ng aniq natija beradi."
+      },
+      {
+        id: 13,
+        name: "Xlorgeksidin Biglyukonat 0.05% 100 ml",
+        category: "Gigiyena vositalari",
+        activeIngredient: "Xlorgeksidin 0.5 mg/ml",
+        price: 9500,
+        bestseller: false,
+        requiresRx: false,
+        manufacturer: "Radiks (O‘zbekiston)",
+        form: "100 ml polimer flakon",
+        shortDesc: "Teri, mayda jarohatlar va yuzalarni zararsizlantiruvchi universal antiseptik eritma.",
+        dosage: "Zararlangan teri yuzasiga paxta tamponi yordamida kuniga 2-3 marta ishlov beriladi.",
+        contraindications: "Dermatit, ko‘z shilliq qavatiga tushishidan saqlaning."
+      },
+      {
+        id: 14,
+        name: "Kardiomagnil 75 mg №100",
+        category: "Dorilar",
+        activeIngredient: "Atsetilsalitsil kislotasi + Magniy gidroksid",
+        price: 68000,
+        bestseller: false,
+        requiresRx: true,
+        manufacturer: "Takeda (Germaniya)",
+        form: "100 ta tabletka",
+        shortDesc: "Trombozlarning oldini olish va yurak-qon tomir himoyasi uchun shifokor nazoratida qo‘llaniladi.",
+        dosage: "Shifokor tavsiyasiga binoan kuniga 1 tabletkadan ovqatdan keyin suv bilan ichiladi.",
+        contraindications: "Oshqozon-ichak qon ketishi, bronxial astma, homiladorlik."
+      },
+      {
+        id: 15,
+        name: "Antibakterial Nam Salfetkalar va Gel To‘plami",
+        category: "Gigiyena vositalari",
+        activeIngredient: "70% izopropil spirti + Aloe Vera ekstrakti",
+        price: 26000,
+        bestseller: false,
+        requiresRx: false,
+        manufacturer: "CleanMed (O‘zbekiston)",
+        form: "Antiseptik gel 100 ml + 60 dona salfetka",
+        shortDesc: "Qo‘llarni quritmasdan 99.9% mikroblardan tozalovchi kundalik gigiyena to‘plami.",
+        dosage: "Kaftga oz miqdorda surtib, to‘liq quriguncha ishqalang.",
+        contraindications: "Faqat tashqi qo‘llash uchun."
+      },
+      {
+        id: 16,
+        name: "Kollagen + Gialuron Kislotasi + Vitamin C",
+        category: "Vitaminlar",
+        activeIngredient: "Gidrolizlangan dengiz kollageni 5000 mg",
+        price: 175000,
+        bestseller: true,
+        requiresRx: false,
+        manufacturer: "Solgar (AQSh)",
+        form: "30 ta sashe paket",
+        shortDesc: "Teri elastikligi, soch, tirnoq va bo‘g‘imlar harakatchanligini tiklovchi premium kompleks.",
+        dosage: "Kuniga 1 sasheni 200 ml iliq suvda eritib, ertalab och qoringa iching.",
+        contraindications: "Homiladorlik va laktatsiya davrida shifokor bilan maslahatlashing."
+      }
+    ];
+
+    const CATEGORIES = [
+      "Barchasi",
+      "Dorilar",
+      "Vitaminlar",
+      "Bolalar uchun mahsulotlar",
+      "Tibbiy jihozlar",
+      "Gigiyena vositalari",
+      "Birinchi yordam vositalari"
+    ];
+
+    // ---------------------------------------------------------
+    // 2. APPLICATION STATE (PERSISTED IN LOCALSTORAGE)
+    // ---------------------------------------------------------
+    let products = JSON.parse(localStorage.getItem('medicare_products')) || DEFAULT_PRODUCTS;
+    let cart = JSON.parse(localStorage.getItem('medicare_cart')) || [];
+    let orders = JSON.parse(localStorage.getItem('medicare_orders')) || [];
+    let tgConfig = JSON.parse(localStorage.getItem('medicare_tg_config')) || { token: '', chatId: '' };
+
+    let activeCategory = "Barchasi";
+    let bestsellersOnly = false;
+
+    // ---------------------------------------------------------
+    // 3. INITIALIZATION & LOADING ANIMATION
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      const loaderBar = document.getElementById('loader-bar');
+      const loader = document.getElementById('app-loader');
+
+      setTimeout(() => { if (loaderBar) loaderBar.style.width = '100%'; }, 150);
+      setTimeout(() => {
+        if (loader) loader.classList.add('hidden-loader');
+      }, 650);
+
+      renderCategoryPills();
+      renderProducts();
+      updateCartUI();
+
+      // Live search input listener
+      const searchInput = document.getElementById('search-input');
+      searchInput.addEventListener('input', (e) => {
+        const clearBtn = document.getElementById('clear-search-btn');
+        if (e.target.value.trim().length > 0) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+        renderProducts();
+      });
+
+      // Populate saved Telegram config in Admin inputs if present
+      if (tgConfig.token) document.getElementById('tg-bot-token').value = tgConfig.token;
+      if (tgConfig.chatId) document.getElementById('tg-chat-id').value = tgConfig.chatId;
+    });
+
+    // ---------------------------------------------------------
+    // 4. HELPER UTILITIES (CURRENCY, TOASTS, 3D CARD ART)
+    // ---------------------------------------------------------
+    function formatUZS(amount) {
+      return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m";
+    }
+
+    function showToast(title, message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass = type === 'error'
+        ? 'border-red-200 bg-red-50/95 text-red-900'
+        : type === 'warning'
+        ? 'border-amber-200 bg-amber-50/95 text-amber-900'
+        : 'border-emerald-200 bg-white/95 text-slate-900';
+
+      const icon = type === 'error' ? '⚠️' : type === 'warning' ? '🩺' : '✅';
+
+      toast.className = `pointer-events-auto p-4 rounded-2xl border shadow-3d backdrop-blur-md flex items-start gap-3 transform transition-all duration-300 translate-y-2 opacity-0 ${borderClass}`;
+      toast.innerHTML = `
+        <span class="text-lg leading-none mt-0.5">${icon}</span>
+        <div class="flex-1">
+          <p class="text-xs font-extrabold">${title}</p>
+          <p class="text-xs opacity-85 mt-0.5 leading-relaxed">${message}</p>
+        </div>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // Generates tailored 3D-styled medical vector visual for each category
+    function getProductIllustrationSVG(product) {
+      const cat = product.category;
+      if (cat === 'Vitaminlar') {
+        return `
+          <svg class="w-28 h-28 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="46" fill="#E0F2FE" />
+            <rect x="38" y="34" width="44" height="58" rx="14" fill="url(#vitBottle)" />
+            <rect x="43" y="24" width="34" height="12" rx="5" fill="#059669" />
+            <rect x="44" y="48" width="32" height="26" rx="6" fill="white" fill-opacity="0.9" />
+            <text x="60" y="65" text-anchor="middle" fill="#059669" font-size="13" font-weight="800" font-family="Inter">VIT+</text>
+            <defs>
+              <linearGradient id="vitBottle" x1="38" y1="34" x2="82" y2="92" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10B981"/><stop offset="1" stop-color="#0EA5E9"/>
+              </linearGradient>
+            </defs>
+          </svg>`;
+      }
+      if (cat === 'Tibbiy jihozlar') {
+        return `
+          <svg class="w-28 h-28 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="46" fill="#ECFDF5" />
+            <rect x="30" y="30" width="60" height="60" rx="18" fill="white" stroke="#0EA5E9" stroke-width="3"/>
+            <rect x="40" y="40" width="40" height="24" rx="6" fill="#E0F2FE"/>
+            <path d="M44 52H52L56 45L62 58L66 50H76" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="60" cy="76" r="6" fill="#10B981"/>
+          </svg>`;
+      }
+      if (cat === 'Bolalar uchun mahsulotlar') {
+        return `
+          <svg class="w-28 h-28 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="46" fill="#E0F2FE" />
+            <path d="M60 88C60 88 30 69 30 49C30 39 38 32 47 32C53 32 58 35 60 40C62 35 67 32 73 32C82 32 90 39 90 49C90 69 60 88 60 88Z" fill="#38BDF8"/>
+            <rect x="56" y="45" width="8" height="24" rx="4" fill="white"/>
+            <rect x="48" y="53" width="24" height="8" rx="4" fill="white"/>
+          </svg>`;
+      }
+      if (cat === 'Gigiyena vositalari') {
+        return `
+          <svg class="w-28 h-28 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="46" fill="#ECFDF5" />
+            <rect x="42" y="40" width="36" height="52" rx="14" fill="#0EA5E9"/>
+            <path d="M52 28H68V40H52V28Z" fill="#059669"/>
+            <path d="M48 24H74" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="60" cy="66" r="10" fill="white" fill-opacity="0.9"/>
+            <path d="M60 60V72M54 66H66" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`;
+      }
+      if (cat === 'Birinchi yordam vositalari') {
+        return `
+          <svg class="w-28 h-28 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="46" fill="#FEF2F2" />
+            <rect x="28" y="38" width="64" height="48" rx="14" fill="#EF4444"/>
+            <path d="M48 38V32C48 29.8 49.8 28 52 28H68C70.2 28 72 29.8 72 32V38" stroke="#DC2626" stroke-width="4"/>
+            <rect x="55" y="49" width="10" height="26" rx="4" fill="white"/>
+            <rect x="47" y="57" width="26" height="10" rx="4" fill="white"/>
+          </svg>`;
+      }
+      // Default: Dorilar (3D Capsule + Blister)
+      return `
+        <svg class="w-28 h-28 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="46" fill="#ECFDF5" />
+          <g transform="translate(32, 66) rotate(-38)">
+            <rect x="0" y="0" width="68" height="30" rx="15" fill="white" stroke="#CBD5E1" stroke-width="2"/>
+            <path d="M0 15C0 6.7 6.7 0 15 0H34V30H15C6.7 30 0 23.3 0 15Z" fill="#10B981"/>
+            <ellipse cx="19" cy="8" rx="8" ry="2.5" fill="white" fill-opacity="0.6"/>
+          </g>
+          <circle cx="80" cy="76" r="11" fill="#0EA5E9"/>
+          <path d="M74 76H86" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    // ---------------------------------------------------------
+    // 5. CATALOG FILTERING, SEARCH & 3D CARD RENDERING
+    // ---------------------------------------------------------
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+              isActive
+                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                : 'bg-white/90 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200/80'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    function quickFilterCategory(cat) {
+      activeCategory = cat;
+      bestsellersOnly = false;
+      updateBestsellerBtnUI();
+      renderCategoryPills();
+      renderProducts();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleBestsellersOnly() {
+      bestsellersOnly = !bestsellersOnly;
+      updateBestsellerBtnUI();
+      renderProducts();
+    }
+
+    function updateBestsellerBtnUI() {
+      const btn = document.getElementById('bestseller-toggle');
+      if (bestsellersOnly) {
+        btn.className = "btn-3d w-full py-3.5 px-4 rounded-2xl bg-sky-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md";
+      } else {
+        btn.className = "btn-3d w-full py-3.5 px-4 rounded-2xl border border-sky-200 bg-sky-50/80 hover:bg-sky-100 text-sky-800 font-bold text-sm flex items-center justify-center gap-2 transition";
+      }
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderProducts();
+    }
+
+    function resetAllFilters() {
+      activeCategory = "Barchasi";
+      bestsellersOnly = false;
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      document.getElementById('sort-select').value = 'popular';
+      updateBestsellerBtnUI();
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    function focusCatalogSearch() {
+      const catalog = document.getElementById('catalog');
+      catalog.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('search-input').focus(), 450);
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const sortBy = document.getElementById('sort-select').value;
+      const grid = document.getElementById('product-grid');
+      const emptyState = document.getElementById('empty-state');
+      const resultsCount = document.getElementById('results-count');
+
+      let filtered = products.filter(p => {
+        const matchesCat = activeCategory === "Barchasi" || p.category === activeCategory;
+        const matchesBestseller = !bestsellersOnly || p.bestseller;
+        const matchesSearch =
+          !query ||
+          p.name.toLowerCase().includes(query) ||
+          (p.activeIngredient && p.activeIngredient.toLowerCase().includes(query)) ||
+          p.shortDesc.toLowerCase().includes(query);
+        return matchesCat && matchesBestseller && matchesSearch;
+      });
+
+      // Sorting logic
+      if (sortBy === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortBy === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortBy === 'name-asc') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      } else {
+        // popular
+        filtered.sort((a, b) => (b.bestseller === a.bestseller ? 0 : b.bestseller ? 1 : -1));
+      }
+
+      resultsCount.textContent = `${filtered.length} ta mahsulot topildi (${activeCategory})`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(product => `
+        <div class="perspective-container">
+          <article
+            onmousemove="handleCardTilt(event, this)"
+            onmouseleave="resetCardTilt(this)"
+            class="tilt-card glass-card rounded-3xl p-5 shadow-glass flex flex-col justify-between h-full border border-white/90"
+          >
+            <div>
+              <!-- Top Badges Row -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sky-50 text-sky-700 border border-sky-100 truncate">
+                  ${product.category}
+                </span>
+                ${
+                  product.requiresRx
+                    ? `<span class="shrink-0 text-[11px] font-extrabold px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 border border-amber-200">Rx Retsept bilan</span>`
+                    : `<span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700">Retseptsiz</span>`
+                }
+              </div>
+
+              <!-- 3D Visual Box -->
+              <div class="relative rounded-2xl bg-gradient-to-br from-white via-emerald-50/50 to-sky-50/70 border border-slate-100 py-5 flex items-center justify-center mb-4 overflow-hidden">
+                ${product.bestseller ? `<span class="absolute top-2.5 left-2.5 text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-xs">🔥 TOP</span>` : ''}
+                <div class="tilt-inner transition-transform duration-300">
+                  ${getProductIllustrationSVG(product)}
+                </div>
+              </div>
+
+              <!-- Title & Active Ingredient -->
+              <h3 class="text-base font-extrabold text-slate-900 leading-snug line-clamp-2">
+                ${product.name}
+              </h3>
+              <p class="text-[11px] font-semibold text-emerald-700 mt-1">
+                ${product.activeIngredient}
+              </p>
+
+              <!-- Short Description -->
+              <p class="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">
+                ${product.shortDesc}
+              </p>
+            </div>
+
+            <!-- Price & Action Buttons -->
+            <div class="pt-4 mt-4 border-t border-slate-200/60">
+              <div class="flex items-baseline justify-between mb-3">
+                <span class="text-lg font-extrabold text-slate-900">${formatUZS(product.price)}</span>
+                <span class="text-[11px] text-slate-400 font-medium">Mavjud ✓</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  onclick="openProductDetails(${product.id})"
+                  class="btn-3d py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-sky-50 text-slate-700 hover:text-sky-700 font-bold text-xs transition"
+                >
+                  Batafsil
+                </button>
+                <button
+                  onclick="addToCart(${product.id})"
+                  class="btn-3d py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1"
+                >
+                  <span>+ Savatcha</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      `).join('');
+    }
+
+    // 3D Tilt Mouse Move Effect on Desktop
+    function handleCardTilt(e, card) {
+      if (window.innerWidth < 768) return;
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -6;
+      const rotateY = ((x - centerX) / centerX) * 6;
+      card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+    }
+
+    function resetCardTilt(card) {
+      card.style.transform = `rotateX(0deg) rotateY(0deg) translateY(0px)`;
+    }
+
+    // ---------------------------------------------------------
+    // 6. PRODUCT DETAILS MODAL
+    // ---------------------------------------------------------
+    function openProductDetails(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+
+      const content = document.getElementById('product-modal-content');
+      content.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+          <div class="sm:col-span-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-sky-50 p-6 flex flex-col items-center justify-center border border-slate-100">
+            ${getProductIllustrationSVG(p)}
+            <span class="mt-3 text-xs font-bold text-slate-600 text-center">${p.form}</span>
+          </div>
+          <div class="sm:col-span-7 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-700">${p.category}</span>
+              ${
+                p.requiresRx
+                  ? `<span class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800">⚠️ Retsept talab etiladi (Rx)</span>`
+                  : `<span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">✓ Retseptsiz</span>`
+              }
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${p.name}</h3>
+            <p class="text-xs font-semibold text-slate-500">Ishlab chiqaruvchi: <strong class="text-slate-700">${p.manufacturer}</strong></p>
+            <p class="text-xs font-semibold text-emerald-700">Ta’sir etuvchi modda: ${p.activeIngredient}</p>
+            <p class="text-2xl font-extrabold text-emerald-600 pt-1">${formatUZS(p.price)}</p>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-3 pt-5 border-t border-slate-200/80 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-2xl bg-slate-50">
+            <p class="font-extrabold text-slate-800">📌 Qo‘llanilishi va tavsifi:</p>
+            <p class="text-slate-600 mt-1 leading-relaxed">${p.shortDesc}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50/60">
+            <p class="font-extrabold text-emerald-900">💊 Qabul qilish tartibi va dozasi:</p>
+            <p class="text-slate-700 mt-1 leading-relaxed">${p.dosage}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50/70">
+            <p class="font-extrabold text-amber-900">⚠️ Qarshi ko‘rsatmalar:</p>
+            <p class="text-slate-700 mt-1 leading-relaxed">${p.contraindications}</p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <button onclick="addToCart(${p.id}); closeModal('product-modal')" class="btn-3d flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20">
+            Savatchaga qo‘shish — ${formatUZS(p.price)}
+          </button>
+          <button onclick="closeModal('product-modal')" class="px-5 py-3.5 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm">
+            Yopish
+          </button>
+        </div>
+      `;
+
+      openModal('product-modal');
+    }
+
+    // ---------------------------------------------------------
+    // 7. SHOPPING CART (SAVATCHA) REAL LOGIC
+    // ---------------------------------------------------------
+    function saveCart() {
+      localStorage.setItem('medicare_cart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: product.id, qty: 1 });
+      }
+
+      saveCart();
+      showToast(
+        "Savatchaga qo‘shildi",
+        `${product.name} savatchangizga muvaffaqiyatli qo‘shildi.`
+      );
+    }
+
+    function changeCartQty(productId, delta) {
+      const index = cart.findIndex(item => item.id === productId);
+      if (index === -1) return;
+
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      saveCart();
+    }
+
+    function getCartDetailedItems() {
+      return cart
+        .map(cItem => {
+          const prod = products.find(p => p.id === cItem.id);
+          return prod ? { ...prod, qty: cItem.qty } : null;
+        })
+        .filter(Boolean);
+    }
+
+    function updateCartUI() {
+      const detailed = getCartDetailedItems();
+      const totalCount = detailed.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = detailed.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryFee = subtotal === 0 ? 0 : subtotal >= 150000 ? 0 : 15000;
+      const grandTotal = subtotal + deliveryFee;
+      const hasRxItem = detailed.some(item => item.requiresRx);
+
+      // Update Navbar badge
+      document.getElementById('cart-badge').textContent = totalCount;
+      document.getElementById('cart-subtitle').textContent = `${totalCount} ta mahsulot tanlangan`;
+
+      // Prescription warning banner
+      const rxBanner = document.getElementById('cart-rx-banner');
+      if (hasRxItem) {
+        rxBanner.classList.remove('hidden');
+      } else {
+        rxBanner.classList.add('hidden');
+      }
+
+      // Render items
+      const listEl = document.getElementById('cart-items-list');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      if (detailed.length === 0) {
+        listEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl mb-3">🛍️</div>
+            <p class="text-sm font-bold text-slate-800">Savatchangiz hozircha bo‘sh</p>
+            <p class="text-xs text-slate-500 mt-1 max-w-xs">Katalogdan kerakli dori vositalari yoki vitaminlarni tanlang.</p>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+      } else {
+        checkoutBtn.disabled = false;
+        listEl.innerHTML = detailed.map(item => `
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <p class="text-xs sm:text-sm font-bold text-slate-800 truncate">${item.name}</p>
+                ${item.requiresRx ? `<span class="shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Rx</span>` : ''}
+              </div>
+              <p class="text-xs font-extrabold text-emerald-600 mt-1">${formatUZS(item.price * item.qty)}</p>
+              <p class="text-[11px] text-slate-400">${formatUZS(item.price)} / dona</p>
+            </div>
+
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+              <button onclick="changeCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white text-slate-700 font-bold text-sm shadow-2xs hover:bg-slate-50">−</button>
+              <span class="w-6 text-center text-xs font-extrabold text-slate-800">${item.qty}</span>
+              <button onclick="changeCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white text-emerald-600 font-bold text-sm shadow-2xs hover:bg-emerald-50">+</button>
+            </div>
+
+            <button onclick="removeFromCart(${item.id})" title="O‘chirish" class="p-1.5 text-slate-400 hover:text-red-500 text-xs font-bold">
+              ✕
+            </button>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('cart-subtotal').textContent = formatUZS(subtotal);
+      document.getElementById('cart-delivery').textContent = subtotal === 0 ? '0 so‘m' : deliveryFee === 0 ? 'BEPUL ✓' : formatUZS(deliveryFee);
+      document.getElementById('cart-total').textContent = formatUZS(grandTotal);
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 8. CHECKOUT & ORDER SUBMISSION (WITH RX & UZBEK PHONE VALIDATION)
+    // ---------------------------------------------------------
+    function openCheckoutModal() {
+      const detailed = getCartDetailedItems();
+      if (detailed.length === 0) return;
+
+      toggleCartDrawer(false);
+
+      const subtotal = detailed.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryFee = subtotal >= 150000 ? 0 : 15000;
+      const grandTotal = subtotal + deliveryFee;
+      const hasRxItem = detailed.some(item => item.requiresRx);
+
+      const rxSection = document.getElementById('checkout-rx-section');
+      if (hasRxItem) {
+        rxSection.classList.remove('hidden');
+      } else {
+        rxSection.classList.add('hidden');
+      }
+
+      document.getElementById('checkout-summary-items').innerHTML = detailed.map(item => `
+        <div class="flex justify-between">
+          <span>${item.name} × ${item.qty} ${item.requiresRx ? '(Rx)' : ''}</span>
+          <span class="font-bold text-slate-800">${formatUZS(item.price * item.qty)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('checkout-total-sum').textContent = formatUZS(grandTotal);
+      openModal('checkout-modal');
+    }
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      const detailed = getCartDetailedItems();
+      if (detailed.length === 0) return;
+
+      const fullName = document.getElementById('order-name').value.trim();
+      const phone = document.getElementById('order-phone').value.trim();
+      const address = document.getElementById('order-address').value.trim();
+      const hasRxItem = detailed.some(item => item.requiresRx);
+      const rxCode = document.getElementById('order-rx-code').value.trim();
+      const rxFile = document.getElementById('order-rx-file').files[0];
+
+      // Validate Uzbek phone format (+998...)
+      const digitsOnly = phone.replace(/\D/g, '');
+      if (digitsOnly.length < 9) {
+        showToast("Telefon raqami xato", "Iltimos, to‘g‘ri O‘zbekiston telefon raqamini kiriting (+998 XX XXX XX XX).", "error");
+        return;
+      }
+
+      // Enforce legal prescription check if cart contains Rx medicine
+      if (hasRxItem && !rxCode && !rxFile) {
+        showToast(
+          "Retsept talab etiladi!",
+          "Savatchangizda retseptli dori mavjud. Iltimos, shifokor retsepti raqamini kiriting yoki rasm yuklang.",
+          "warning"
+        );
+        return;
+      }
+
+      const subtotal = detailed.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryFee = subtotal >= 150000 ? 0 : 15000;
+      const grandTotal = subtotal + deliveryFee;
+
+      const orderId = 'MC-' + Math.floor(100000 + Math.random() * 900000);
+      const newOrder = {
+        id: orderId,
+        date: new Date().toLocaleString('uz-UZ'),
+        customerName: fullName,
+        phone,
+        address,
+        items: detailed.map(i => ({ name: i.name, qty: i.qty, price: i.price, requiresRx: i.requiresRx })),
+        total: grandTotal,
+        hasRx: hasRxItem,
+        rxInfo: hasRxItem ? (rxCode || (rxFile ? rxFile.name : 'Tasdiqlangan')) : 'Talab etilmaydi',
+        status: hasRxItem ? 'Farmatsevt retsept tekshiruvida' : 'Tasdiqlandi • Kuryer tayyorlanmoqda'
+      };
+
+      orders.unshift(newOrder);
+      localStorage.setItem('medicare_orders', JSON.stringify(orders));
+
+      // Optional real Telegram Bot API webhook if user configured token & chatId
+      if (tgConfig.token && tgConfig.chatId) {
+        const text = `🏥 YANGI BUYURTMA: ${orderId}\n👤 Mijoz: ${fullName}\n📞 Tel: ${phone}\n📍 Manzil: ${address}\n💰 Summa: ${formatUZS(grandTotal)}\n🩺 Rx: ${newOrder.rxInfo}`;
+        try {
+          await fetch(`https://api.telegram.org/bot${tgConfig.token}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: tgConfig.chatId, text })
+          });
+        } catch (err) {
+          console.warn("Telegram webhook yuborishda xatolik:", err);
+        }
+      }
+
+      // Clear cart & reset form
+      cart = [];
+      saveCart();
+      document.getElementById('checkout-form').reset();
+      closeModal('checkout-modal');
+
+      showToast(
+        `Buyurtma qabul qilindi! (${orderId})`,
+        hasRxItem
+          ? "Navbatchi farmatsevt retseptingizni tekshirib, 5 daqiqada bog‘lanadi."
+          : "Kuryerimiz buyurtmangizni yetkazib berishga tayyorlamoqda!"
+      );
+    }
+
+    // ---------------------------------------------------------
+    // 9. PROFILE, ORDER HISTORY & ADMIN MANAGEMENT
+    // ---------------------------------------------------------
+    function openProfileModal(tab = 'orders') {
+      switchProfileTab(tab);
+      renderOrderHistory();
+      openModal('profile-modal');
+    }
+
+    function switchProfileTab(tab) {
+      const ordersTab = document.getElementById('profile-tab-orders');
+      const adminTab = document.getElementById('profile-tab-admin');
+      const ordersBtn = document.getElementById('tab-orders-btn');
+      const adminBtn = document.getElementById('tab-admin-btn');
+
+      if (tab === 'orders') {
+        ordersTab.classList.remove('hidden');
+        adminTab.classList.add('hidden');
+        ordersBtn.className = "px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white";
+        adminBtn.className = "px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      } else {
+        ordersTab.classList.add('hidden');
+        adminTab.classList.remove('hidden');
+        adminBtn.className = "px-4 py-2 rounded-xl text-sm font-bold bg-sky-600 text-white";
+        ordersBtn.className = "px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      }
+    }
+
+    function renderOrderHistory() {
+      const container = document.getElementById('order-history-list');
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 bg-slate-50 rounded-2xl border border-slate-200/70">
+            <p class="text-sm font-bold text-slate-700">Hali buyurtmalar mavjud emas</p>
+            <p class="text-xs text-slate-500 mt-1">Katalogdan mahsulot tanlab buyurtma berganingizda, shu yerda ko‘rinadi.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = orders.map(o => `
+        <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">${o.id}</span>
+              <span class="text-xs text-slate-400 ml-2">${o.date}</span>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full ${o.hasRx ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'}">
+              ${o.status}
+            </span>
+          </div>
+          <p class="text-xs text-slate-600"><strong>Mijoz:</strong> ${o.customerName} (${o.phone}) • <strong>Manzil:</strong> ${o.address}</p>
+          <div class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-100 space-y-1">
+            ${o.items.map(i => `<div class="flex justify-between"><span>${i.name} × ${i.qty}</span><span class="font-bold">${formatUZS(i.price * i.qty)}</span></div>`).join('')}
+          </div>
+          <div class="flex justify-between items-center pt-1">
+            <span class="text-[11px] text-slate-500">Retsept: <strong>${o.rxInfo}</strong></span>
+            <span class="text-sm font-extrabold text-slate-900">Jami: ${formatUZS(o.total)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveTelegramConfig() {
+      const token = document.getElementById('tg-bot-token').value.trim();
+      const chatId = document.getElementById('tg-chat-id').value.trim();
+      tgConfig = { token, chatId };
+      localStorage.setItem('medicare_tg_config', JSON.stringify(tgConfig));
+      showToast("Sozlamalar saqlandi", "Telegram Bot integratsiyasi yangilandi.");
+    }
+
+    function handleAdminAddProduct(e) {
+      e.preventDefault();
+      const newProd = {
+        id: Date.now(),
+        name: document.getElementById('admin-prod-name').value.trim(),
+        category: document.getElementById('admin-prod-cat').value,
+        activeIngredient: document.getElementById('admin-prod-ingredient').value.trim(),
+        price: parseInt(document.getElementById('admin-prod-price').value, 10),
+        bestseller: false,
+        requiresRx: document.getElementById('admin-prod-rx').value === 'true',
+        manufacturer: "Sertifikatlangan Ishlab Chiqaruvchi",
+        form: "Standart qadoq",
+        shortDesc: document.getElementById('admin-prod-desc').value.trim(),
+        dosage: "Shifokor ko‘rsatmasi yoki yo‘riqnoma asosida qabul qilinadi.",
+        contraindications: "Komponentlarga individual sezuvchanlik."
+      };
+
+      products.unshift(newProd);
+      localStorage.setItem('medicare_products', JSON.stringify(products));
+      e.target.reset();
+      renderProducts();
+      showToast("Mahsulot qo‘shildi", `${newProd.name} katalogga muvaffaqiyatli qo‘shildi.`);
+    }
+
+    // ---------------------------------------------------------
+    // 10. MODALS, FAQ, CONTACT & ARCHITECTURE COPY
+    // ---------------------------------------------------------
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function openPrescriptionDirectModal() {
+      openModal('rx-direct-modal');
+    }
+
+    function submitDirectPrescription(e) {
+      e.preventDefault();
+      const name = document.getElementById('direct-rx-name').value.trim();
+      e.target.reset();
+      closeModal('rx-direct-modal');
+      showToast(
+        "Retsept qabul qilindi",
+        `Hurmatli ${name}, navbatchi farmatsevt retseptingizni ko‘rib chiqib tez orada aloqaga chiqadi.`
+      );
+    }
+
+    function toggleFaq(index) {
+      const body = document.getElementById(`faq-body-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      e.target.reset();
+      showToast(
+        "Murojaat yuborildi",
+        `Rahmat, ${name}! Farmatsevt mutaxassisimiz 10 daqiqa ichida siz bilan bog‘lanadi.`
+      );
+    }
+
+    function openArchitectureModal() {
+      openModal('arch-modal');
+    }
+
+    function copyBackendCode() {
+      const text = document.getElementById('backend-code-block').innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast("Nusxalandi", "PostgreSQL va Express.js backend kodi buferga nusxalandi.");
+    }
+  </script>
+</body>
+</html>
